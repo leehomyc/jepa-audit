@@ -1,0 +1,35 @@
+{
+  "note": "Cosine between predicted and observed latent displacement on 960 validation transitions (6 per held-out demo 20-23, tau 5), same sampling as src/eval_offline.py. Baselines use the same model's latent space: B1 the training-mean displacement, B2 the training-mean displacement for the same instruction, B3 the previous displacement z_t - z_{t-5}. Produced by experiments/trivial_baselines.py on the seed-3072 policies.",
+  "modes": {
+    "visual_intact": {
+      "model": 0.33103,
+      "constant_mean": 0.10027,
+      "instruction_mean": 0.16423,
+      "momentum": 0.58563,
+      "n_transitions": 960,
+      "projector_effective_rank": 29.219,
+      "displacement_effective_rank": 31.075,
+      "displacement_top2_variance_share": 0.2423
+    },
+    "frame_align": {
+      "model": 0.27408,
+      "constant_mean": 0.09733,
+      "instruction_mean": 0.15521,
+      "momentum": 0.30848,
+      "n_transitions": 960,
+      "projector_effective_rank": 22.874,
+      "displacement_effective_rank": 24.676,
+      "displacement_top2_variance_share": 0.3411
+    },
+    "platonic_intact": {
+      "model": 0.73052,
+      "constant_mean": 0.12308,
+      "instruction_mean": 0.18343,
+      "momentum": 0.60756,
+      "n_transitions": 960,
+      "projector_effective_rank": 1.979,
+      "displacement_effective_rank": 26.235,
+      "displacement_top2_variance_share": 0.2936
+    }
+  }
+}

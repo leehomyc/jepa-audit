@@ -1,0 +1,81 @@
+{
+ "note": "Mean absolute error of predicted 14-d joint targets against the demonstration, first 5 and all 25 steps of each plan; arm = 12 joint dims, gripper = dims 6 and 13. hold_* repeats the last executed action. HO50 trains on all 50 demos, so it has no held-out split.",
+ "models": {
+  "HO10": {
+   "train_sub": {
+    "model_arm5": 0.0098,
+    "model_arm25": 0.0172,
+    "model_grip25": 0.0933,
+    "hold_arm5": 0.0351,
+    "hold_arm25": 0.1238,
+    "hold_grip25": 0.1221,
+    "velocity_arm5": 0.0174,
+    "velocity_arm25": 0.1493,
+    "velocity_grip25": 0.135,
+    "n": 211
+   },
+   "train_final": {
+    "model_arm5": 0.022,
+    "model_arm25": 0.0366,
+    "model_grip25": 0.1466,
+    "hold_arm5": 0.0351,
+    "hold_arm25": 0.1238,
+    "hold_grip25": 0.1221,
+    "velocity_arm5": 0.0174,
+    "velocity_arm25": 0.1493,
+    "velocity_grip25": 0.135,
+    "n": 211
+   },
+   "heldout_sub": {
+    "model_arm5": 0.0443,
+    "model_arm25": 0.0777,
+    "model_grip25": 0.1082,
+    "hold_arm5": 0.0343,
+    "hold_arm25": 0.1227,
+    "hold_grip25": 0.1228,
+    "velocity_arm5": 0.0205,
+    "velocity_arm25": 0.1591,
+    "velocity_grip25": 0.1363,
+    "n": 834
+   },
+   "heldout_final": {
+    "model_arm5": 0.0466,
+    "model_arm25": 0.087,
+    "model_grip25": 0.1418,
+    "hold_arm5": 0.0343,
+    "hold_arm25": 0.1227,
+    "hold_grip25": 0.1228,
+    "velocity_arm5": 0.0205,
+    "velocity_arm25": 0.1591,
+    "velocity_grip25": 0.1363,
+    "n": 834
+   }
+  },
+  "HO50": {
+   "train_sub": {
+    "model_arm5": 0.0139,
+    "model_arm25": 0.0288,
+    "model_grip25": 0.094,
+    "hold_arm5": 0.0344,
+    "hold_arm25": 0.1229,
+    "hold_grip25": 0.1226,
+    "velocity_arm5": 0.0199,
+    "velocity_arm25": 0.1571,
+    "velocity_grip25": 0.136,
+    "n": 1045
+   },
+   "train_final": {
+    "model_arm5": 0.0237,
+    "model_arm25": 0.0481,
+    "model_grip25": 0.135,
+    "hold_arm5": 0.0344,
+    "hold_arm25": 0.1229,
+    "hold_grip25": 0.1226,
+    "velocity_arm5": 0.0199,
+    "velocity_arm25": 0.1571,
+    "velocity_grip25": 0.136,
+    "n": 1045
+   }
+  }
+ }
+}

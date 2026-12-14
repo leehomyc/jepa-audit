@@ -21,6 +21,21 @@ We count a return after at least 2 cm forward and 2 cm back along the table’s 
 
 > **Who trained what?** We replayed the [released INTACT + SADL weights](https://huggingface.co/DavidSunok/SADL) for image-goal experiments. For language tests, including the plate, we trained the independent [open_solved_jepa reconstruction](https://github.com/vanwayplus/open_solved_jepa/tree/06d9d051a2b2f953822b526c07afe4f863726a92) and two loss ablations. As of December 14, 2026, we could not verify an official paper or checkpoint for the December multimodal announcement. These experiments make no claim about that specific system.
 
+## What did the announcement itself show?
+
+As of December 14, we could not verify a public release of the newly announced model. Screenshots relayed with two handover clips describe an **18M-parameter model with no language** (没有语言). The clips and screenshots are secondhand. The task resembles RoboTwin `handover_block`. Neither the model architecture nor a language effect can be identified from these clips. Taken at face value, the author's own description rules language out of this demo, so it cannot support the multimodal claim.
+
+Our separate simulation experiment trained the release's 9.1M shared-core configuration on 10 and 50 RoboTwin demonstrations. The paper configuration would have 21.1M parameters for this action space. Neither number establishes which system produced the clips.
+
+| Demonstrations | Final goal | Subgoal | Moved block |
+|---|---:|---:|---:|
+| 10 | 0/14 | 0/14 | 0/14 |
+| 50 | 0/14 | 0/14 | 0/14 |
+
+All six cells use the same 14 expert-solvable test seeds and finished without runtime errors. Replaying the recorded expert targets through the same control path succeeds 10/10. The 10-demonstration model also fails all 20 recorded scenes when given the recording's own goal images, including the 10 it was trained on. Offline, both models predict arm motion well, but their gripper predictions are barely better than holding the gripper still. In the rollouts the arms move toward the block and no episode ends with it delivered. This is one training seed of the smaller configuration, in a simulator whose scripted expert has changed since the dataset was recorded. We could not reproduce the demo with the released code. That does not show the clips are false.
+
+[Evidence ledger, protocol and parameter count](docs/ANNOUNCEMENT.md) · [RoboTwin scripts](experiments/robotwin)
+
 ## How much does language matter?
 
 Five policies, one training seed, 2,200 updates per policy. The sixth row reuses the full policy with a different instruction. We ran all six on the same 120 LIBERO starts. Each suite has ten seen tasks and three held-out starts per task.
@@ -52,6 +67,8 @@ The community report gives 62/120 for the full policy and 21/120 for static alig
 | Action reversal, six command pairs | 120/180 | 118/180 | 122/180 |
 | Adverb scaling | 26/160 | 33/160 | 35/160 |
 
+**Is 0.73 high?** No baseline accompanies it upstream. On the same 960 transitions and latent space, repeating the previous displacement scores **0.61** without language, and the mean displacement for the instruction scores 0.18. The language model clears the momentum predictor by 0.12. The visual oracle and static-alignment models fall below theirs. [Trivial predictors](results/libero/trivial_baselines.json)
+
 The source sampler draws **22 of 180** reversal windows from training demonstrations, all in pick-up/put-down. We kept the original evaluator for comparison and repeated it with a disjoint episode pool. The fresh full model passed 30/30 push/pull checks but only 1/30 open/close checks. These are correlated windows with a directional criterion.
 
 **Retrieval and action prediction ask different questions.** Retrieval uses later observations. On 160 fresh episodes, the correct command yielded the lowest motion error among ten candidates only 88 times. Across all 8,640 wrong-command predictions, average motion error rose from 0.0367 to 0.0497. Zeroing previous actions increased it to 0.1347.
@@ -68,6 +85,9 @@ Across **3,600 Direct trials**, all four aggregate scores matched the [SADL rele
 |---|---:|---:|
 | Multitask | 771/900 · 85.67% | 900/900 · 100% |
 | Single-task | 766/900 · 85.11% | 897/900 · 99.67% |
+| Random policy, same starts | 10/300 · 3.3% | 63/300 · 21.0% |
+
+The random row runs the release's evaluator with `policy=random` on the identical 300 starts per task, so TwoRoom grants about a fifth of its credit by chance. INTACT is far above that floor. [600 random outcomes](results/sun/random_policy.csv)
 
 We ran **1,200 more trials** on multitask training seed 3072. For each task, we held the same 300 evaluation slots fixed and swapped either the goal image throughout the rollout or the initial five-action history. The original simulator success test stayed in place.
 
@@ -88,4 +108,4 @@ python3 -m unittest discover -s tests
 
 The [reproduction guide](docs/REPRODUCE.md) pins sources and data. The [technical notes](docs/METHOD.md) cover the architecture, controls, split overlap, stopping criteria, limitations and uncertainty. Training and simulator reruns require separate environments. Only one training seed is included for the language experiments. All reported behavior is simulated.
 
-Built on [INTACT](https://arxiv.org/abs/2607.26056), [SADL](https://arxiv.org/abs/2611.21596), [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) and [open_solved_jepa](https://github.com/vanwayplus/open_solved_jepa). The reference JSON files and adapted routines retain the [upstream notice](docs/LICENSE-open_solved_jepa.txt). Independent work, with no affiliation implied.
+Built on [INTACT](https://arxiv.org/abs/2607.26056), [SADL](https://arxiv.org/abs/2611.21596), [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO), [RoboTwin 2.0](https://github.com/RoboTwin-Platform/RoboTwin) and [open_solved_jepa](https://github.com/vanwayplus/open_solved_jepa). The reference JSON files and adapted routines retain the [upstream notice](docs/LICENSE-open_solved_jepa.txt). Independent work, with no affiliation implied.
