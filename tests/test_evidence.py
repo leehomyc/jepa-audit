@@ -53,6 +53,14 @@ class Evidence(unittest.TestCase):
             )
             self.assertEqual(len(data["sha256"]), 64)
 
+    def test_baselines(self):
+        b = v.baselines()
+        self.assertEqual(b["random_policy"]["pusht"]["successes"], 10)
+        self.assertEqual(b["random_policy"]["tworoom"]["successes"], 63)
+        self.assertEqual(b["random_policy"]["tworoom"]["by_eval_seed"], [19, 20, 24])
+        self.assertGreater(b["offline_cosine"]["platonic_intact"]["margin_over_momentum"], 0.1)
+        self.assertEqual(b, v.load(v.R / "summary.json")["baselines"])
+
     def test_physical(self):
         x = v.plate()
         self.assertEqual(x["pull"]["hand_return"], 10)

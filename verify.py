@@ -312,6 +312,52 @@ def drawer():
     return out
 
 
+def baselines():
+    # Random-policy floor on the official starts, and trivial predictors for the offline cosine.
+    starts, intact = {}, defaultdict(dict)
+    with open(R / "official/trials.csv") as f:
+        for r in csv.DictReader(f):
+            i = (r["task"], int(r["eval_seed"]), int(r["slot"]))
+            starts[i] = (int(r["episode"]), int(r["start_step"]))
+            if r["training"] == "four_task" and r["condition"] == "intact":
+                intact[int(r["train_seed"])][i] = int(r["success"])
+    rnd = {}
+    with open(R / "sun/random_policy.csv") as f:
+        for r in csv.DictReader(f):
+            i = (r["task"], int(r["eval_seed"]), int(r["slot"]))
+            assert starts[i] == (int(r["episode"]), int(r["start_step"])), i
+            assert i not in rnd and r["success"] in ("0", "1")
+            rnd[i] = int(r["success"])
+    assert len(rnd) == 600
+    out = {"random_policy": {}}
+    for task in ["pusht", "tworoom"]:
+        keys = [i for i in rnd if i[0] == task]
+        k = sum(rnd[i] for i in keys)
+        both = sum(rnd[i] and intact[3072][i] for i in keys)
+        out["random_policy"][task] = dict(
+            successes=k,
+            n=300,
+            rate=pct(k, 300),
+            by_eval_seed=[sum(rnd[i] for i in keys if i[1] == s) for s in [0, 1, 42]],
+            also_solved_by_seed_3072=both,
+        )
+    tb = load(R / "libero/trivial_baselines.json")["modes"]
+    off = load(R / "libero/offline.json")
+    out["offline_cosine"] = {}
+    for m in ["visual_intact", "frame_align", "platonic_intact"]:
+        t = tb[m]
+        assert abs(t["model"] - off[m]["alignment"]["val_tangent_cos"]) < 1e-4, m
+        assert t["n_transitions"] == 960
+        out["offline_cosine"][m] = dict(
+            model=t["model"],
+            momentum=t["momentum"],
+            instruction_mean=t["instruction_mean"],
+            constant_mean=t["constant_mean"],
+            margin_over_momentum=round(t["model"] - t["momentum"], 5),
+        )
+    return out
+
+
 def all_results():
     return dict(
         official=official(),
@@ -319,6 +365,7 @@ def all_results():
         controls=controls(),
         plate=plate(),
         drawer=drawer(),
+        baselines=baselines(),
     )
 
 
@@ -358,7 +405,9 @@ if __name__ == "__main__":
         )
     for m, d in metrics["libero"].items():
         print(m, d["total"], "/ 120", d["rate"], "%")
+    for t, d in metrics["baselines"]["random_policy"].items():
+        print(t, "random policy", d["successes"], "/ 300", d["rate"], "%")
     print("Paired hand and plate checks", metrics["plate"])
     print(
-        "Verified 4,800 Direct trials, 720 LIBERO rollouts, 5 x 160 offline episodes plus 11 plate pairs and 40 drawer rollouts."
+        "Verified 4,800 Direct trials, 600 random-policy trials, 720 LIBERO rollouts, 5 x 160 offline episodes plus 11 plate pairs and 40 drawer rollouts."
     )

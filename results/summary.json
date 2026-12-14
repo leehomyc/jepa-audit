@@ -384,5 +384,54 @@
       "full": 6.1203
     },
     "hurry_beats_gentle_50": 10
+  },
+  "baselines": {
+    "random_policy": {
+      "pusht": {
+        "successes": 10,
+        "n": 300,
+        "rate": 3.333,
+        "by_eval_seed": [
+          2,
+          6,
+          2
+        ],
+        "also_solved_by_seed_3072": 10
+      },
+      "tworoom": {
+        "successes": 63,
+        "n": 300,
+        "rate": 21.0,
+        "by_eval_seed": [
+          19,
+          20,
+          24
+        ],
+        "also_solved_by_seed_3072": 63
+      }
+    },
+    "offline_cosine": {
+      "visual_intact": {
+        "model": 0.33103,
+        "momentum": 0.58563,
+        "instruction_mean": 0.16423,
+        "constant_mean": 0.10027,
+        "margin_over_momentum": -0.2546
+      },
+      "frame_align": {
+        "model": 0.27408,
+        "momentum": 0.30848,
+        "instruction_mean": 0.15521,
+        "constant_mean": 0.09733,
+        "margin_over_momentum": -0.0344
+      },
+      "platonic_intact": {
+        "model": 0.73052,
+        "momentum": 0.60756,
+        "instruction_mean": 0.18343,
+        "constant_mean": 0.12308,
+        "margin_over_momentum": 0.12296
+      }
+    }
   }
 }
