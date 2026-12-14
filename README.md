@@ -1,6 +1,6 @@
 # Did the robot pull the plate back?
 
-> **New experiment with Sun et al.’s released checkpoints** · [Did the controller reach the new goal?](https://hyang.org/jepa-audit/target-following/) On 1,800 pairs, showing the new target raised success from 20.3% to 87.7% on TwoRoom and from 0.8% to 4.6% on PushT. [Code and trajectories](target-following/)
+> **New experiment with Sun et al.’s released checkpoints** · [Did the controller reach the new goal?](https://hyang.org/jepa-audit/target-following/) On 1,800 pairs, showing the new target raised success from 20.3% to 87.7% on TwoRoom and from 0.8% to 4.6% on PushT. [Code and trajectories](target-following/) · [Follow-up with verified reachable targets](target-following/reachable/)
 
 **A JEPA replication with a simple object-level test.** [Interactive results](https://hyang.org/jepa-audit/) · [Five-page research note](docs/report.pdf) · [Methods](docs/METHOD.md) · [Run it](docs/REPRODUCE.md) · [All scores](results/summary.json)
 

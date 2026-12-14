@@ -1,5 +1,7 @@
 # Did the controller reach the new goal?
 
+> [Follow-up on reachable PushT goals](reachable/) · We constructed and replayed paths to 230 alternative destinations. Across three checkpoints, showing the new image increased hits on its target from 1/690 to 204/690. [Watch both runs](https://hyang.org/jepa-audit/target-following/#reachable).
+
 [Watch the simulations](https://hyang.org/jepa-audit/target-following/) · [Video](follow.mp4) · [1,800 pairs](pairs.csv) · [Counts](summary.json) · [Trajectories](states.jsonl.gz)
 
 The [first goal swap](../goal-swap/) measured whether the controller still reached its original target A. Missing A can be the right response to a different goal. We now score the same replacement target B twice. How often did the controller get there when it saw A, and how often when it saw B?

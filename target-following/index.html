@@ -37,7 +37,7 @@ td,th{line-height:1.3}td:first-child{padding-right:10px}
 <p>We gave a robot controller a different picture of where to go. In the <a href="../goal-swap/">first experiment</a> we still scored it against the old goal. This time we scored both runs against the new one.</p>
 <div class="lines"><div class="row"><b>TwoRoom</b><b><span class="sky">20.3%</span> → <span class="mint">87.7%</span></b></div><div class="row"><b>PushT</b><b><span class="sky">0.8%</span> → <span class="mint">4.6%</span></b></div></div>
 <p>Success reaching the same new target when the model saw the original image <span class="sky">A</span> → the replacement image <strong class="mint">B</strong>.</p>
-<a href="follow.mp4">Download the video</a> &nbsp; · &nbsp; <a href="pairs.csv">1,800 pairs</a></div>
+<p><a href="#reachable">New · What if we prove the goal is reachable?</a></p><a href="follow.mp4">Download the video</a> &nbsp; · &nbsp; <a href="pairs.csv">1,800 pairs</a></div>
 <figure><video playsinline muted loop autoplay controls poster="replay.png" src="follow.mp4" aria-label="TwoRoom agents start side by side. The right agent goes through the door and reaches the ring. In the PushT example both miss the replacement target."></video>
 <figcaption>Recorded simulations. The ring marks the scoring region in TwoRoom. We added it to the replay after evaluation. The thumbnails show the actual goal inputs.</figcaption></figure>
 </section>
@@ -54,8 +54,20 @@ td,th{line-height:1.3}td:first-child{padding-right:10px}
 <table><thead><tr><th>Task</th><th>A shown</th><th>B shown</th><th>Random</th></tr></thead><tbody><tr><td>TwoRoom</td><td>100.0%</td><td>43.6%</td><td>21.0%</td></tr><tr><td>PushT</td><td>85.9%</td><td>13.8%</td><td>3.3%</td></tr></tbody></table>
 <p><small>Each model column covers 900 rollouts. The random column uses one archived run per slot, 300 per task. All three columns score the original goal A. The random column is a separate reference.</small></p>
 </section>
+<section id="reachable" class="split">
+<div><div class="tag">Follow-up · PushT · 690 pairs</div>
+<h2>We found a route to every new goal.</h2>
+<p>For 230 starts we found a different destination B and replayed a 25-action path to it. Three released controllers saw the goal picture and had 50 actions to get there.</p>
+<div class="lines">
+<div class="row"><span>Hit B when shown A</span><b class="sky">1 / 690</b></div>
+<div class="row"><span>Hit B when shown B</span><b class="mint">204 / 690</b></div>
+</div>
+<p>Showing B made a difference in 203 pairs. The controllers still missed it 70.4% of the time. The new targets required more block movement than the original goals, with a median of 84 versus 23 units.</p>
+<p><a href="reachable/reachable.mp4">Download video</a> · <a href="https://github.com/leehomyc/jepa-audit/tree/main/target-following/reachable">Methods and replay code</a> · <a href="reachable/pairs.csv">Pairs</a></p>
+</div>
+<figure><video src="reachable/reachable.mp4" aria-label="The same PushT start reaches goal A at step 25 and goal B at step 33 when given different goal images." poster="reachable/example.png" controls muted playsinline loop></video><figcaption>First qualifying pair, checkpoint 3072. We freeze each side on its first hit. The 230 eligible starts came from screening 300 starts before testing B. These goals differ from the cross-episode swaps above.</figcaption></figure></section>
 <section><h2>What the test can tell us</h2>
-<p>Changing the image steered the TwoRoom agent to the new destination far more often. On PushT, success on the replacement state stayed low. Pushing a block into a specific pose while positioning the pusher is different from steering a dot. A goal sampled from another demonstration may be unreachable in 50 actions. We did not test reachability for each pair.</p>
+<p>Changing the image steered the TwoRoom agent to the new destination far more often. On PushT, success on the replacement state stayed low. Pushing a block into a specific pose while positioning the pusher is different from steering a dot. A goal sampled from another demonstration may be unreachable in 50 actions. The original cross-episode swaps above did not include a reachability test. The follow-up uses a separate set of physically verified targets.</p>
 <p>These are <a href="https://github.com/zju3dv/SADL/blob/45dc31a0c7019231932fe28dce28d49037a8cdda/RESULTS.md">released INTACT + SADL checkpoints</a> using visual goals and up to five prior actions. The tests do not evaluate the December multimodal announcement. The <a href="../">separate language experiments</a> used a community reconstruction.</p>
 <details><summary>How we controlled the starting state</summary>
 <p>A fresh replay exposed a small setup difference in PushT. In 213 of 900 pairs, identical dataset inputs led to slightly different physical starting poses after the simulator stepped during reset. The largest block-position discrepancy was 3.04 simulator units. We fixed the reset seed per slot and reran all 900 PushT pairs. The verifier checks equal initial poses. The original audit remains available with its original numbers.</p>

@@ -33,12 +33,22 @@ def once(a):
             np.save(os.path.join(os.environ['AUDIT_PATH'],'history.npy'),prepared["action"])
         if os.environ['AUDIT_MODE']=='swap':
             prepared['goal']=np.roll(prepared['goal'],50,axis=0)
+        if os.environ['AUDIT_MODE']=='reachable':
+            if self.calls==1:
+                with np.load(os.environ['AUDIT_GOALS']) as alt:
+                    self._branch_goal=alt['pixels'][:,None].copy()
+                    assert self._branch_goal.shape==prepared['goal'].shape
+                    assert np.all(np.any((self._branch_goal!=prepared['goal']).reshape(100,-1),axis=1)==(alt['angle']!=0))
+            prepared['goal']=self._branch_goal.copy()
         if self.calls in (1,26):
             import hashlib
             with open(os.path.join(os.environ['AUDIT_PATH'],'shown.txt'),'a') as fp:
                 print(hashlib.sha256(np.ascontiguousarray(prepared['goal']).tobytes()).hexdigest(),file=fp)
 ''')
         env=dict(os.environ,AUDIT_PATH=str(folder),AUDIT_TASK=a.task,AUDIT_EV=str(a.ev),AUDIT_MODE=a.mode,HF_HUB_OFFLINE='1',AUDIT_FILM='1' if a.film else '')
+        if a.mode=='reachable':
+            assert a.task=='pusht' and a.goals is not None
+            env['AUDIT_GOALS']=str(a.goals.resolve())
         checkpoint=a.root/'ckpt_json'/'four_task'/f'seed{a.train}'/a.task
         cmd=[sys.executable,'-u',str(d/'evaluate.py'),'--checkpoint',str(checkpoint),'--data-dir',str(a.root/'hf/datasets'),'--task',a.task,'--planner','direct','--seeds',str(a.ev),'--gpu',('' if device=='cpu' else a.gpu),'--output',str(folder/'evaluation.json')]
         with open(folder/'runner.log','w') as f:
@@ -56,9 +66,10 @@ if __name__=='__main__':
     p.add_argument('--root',type=lambda x:Path(x).resolve(),required=True)
     p.add_argument('--out',type=lambda x:Path(x).resolve(),required=True)
     p.add_argument('--task',choices=['pusht','tworoom'],required=True)
-    p.add_argument('--mode',choices=['original','swap'],required=True)
+    p.add_argument('--mode',choices=['original','swap','reachable'],required=True)
     p.add_argument('--train',type=int,required=True)
     p.add_argument('--ev',type=int,required=True)
+    p.add_argument('--goals',type=Path)
     p.add_argument('--film',action='store_true')
     p.add_argument('--gpu',default='cpu')
     once(p.parse_args())

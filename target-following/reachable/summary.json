@@ -1,0 +1,82 @@
+{
+  "starts_screened": 300,
+  "starts_used": 230,
+  "total": {
+    "pairs": 690,
+    "AA": 593,
+    "AB": 1,
+    "BA": 81,
+    "BB": 204,
+    "block_AB": 60,
+    "block_BB": 246,
+    "AB_at50": 0,
+    "BB_at50": 165,
+    "gained": 203,
+    "lost": 0,
+    "median_A_move": 22.93,
+    "median_B_move": 84.16
+  },
+  "by_training_seed": {
+    "3072": {
+      "pairs": 230,
+      "AA": 196,
+      "AB": 0,
+      "BA": 22,
+      "BB": 72,
+      "block_AB": 20,
+      "block_BB": 85,
+      "AB_at50": 0,
+      "BB_at50": 56,
+      "gained": 72,
+      "lost": 0,
+      "median_A_move": 22.93,
+      "median_B_move": 84.16
+    },
+    "3073": {
+      "pairs": 230,
+      "AA": 199,
+      "AB": 0,
+      "BA": 33,
+      "BB": 62,
+      "block_AB": 20,
+      "block_BB": 80,
+      "AB_at50": 0,
+      "BB_at50": 51,
+      "gained": 62,
+      "lost": 0,
+      "median_A_move": 22.93,
+      "median_B_move": 84.16
+    },
+    "3074": {
+      "pairs": 230,
+      "AA": 198,
+      "AB": 1,
+      "BA": 26,
+      "BB": 70,
+      "block_AB": 20,
+      "block_BB": 81,
+      "AB_at50": 0,
+      "BB_at50": 58,
+      "gained": 69,
+      "lost": 0,
+      "median_A_move": 22.93,
+      "median_B_move": 84.16
+    }
+  },
+  "both_targets_move_over_40_and_expert_hits_A": {
+    "pairs": 225,
+    "AA": 194,
+    "AB": 1,
+    "BA": 27,
+    "BB": 90,
+    "block_AB": 51,
+    "block_BB": 119,
+    "AB_at50": 0,
+    "BB_at50": 71,
+    "gained": 89,
+    "lost": 0,
+    "median_A_move": 85.8,
+    "median_B_move": 93.94
+  },
+  "original_replays_successful_on_eligible_starts": 228
+}
