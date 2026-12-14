@@ -1,0 +1,46 @@
+{
+  "overall": {
+    "n": 900,
+    "intact": 771,
+    "swapped": 125,
+    "lost": 651,
+    "gained": 5,
+    "both": 120,
+    "neither": 124,
+    "drop_pp": 71.78
+  },
+  "by_training_seed": {
+    "3072": {
+      "n": 300,
+      "intact": 255,
+      "swapped": 41,
+      "lost": 215,
+      "gained": 1,
+      "both": 40,
+      "neither": 44,
+      "drop_pp": 71.33
+    },
+    "3073": {
+      "n": 300,
+      "intact": 257,
+      "swapped": 46,
+      "lost": 214,
+      "gained": 3,
+      "both": 43,
+      "neither": 40,
+      "drop_pp": 70.33
+    },
+    "3074": {
+      "n": 300,
+      "intact": 259,
+      "swapped": 38,
+      "lost": 222,
+      "gained": 1,
+      "both": 37,
+      "neither": 40,
+      "drop_pp": 73.67
+    }
+  },
+  "all_three_lost": 155,
+  "all_three_gained": 0
+}
