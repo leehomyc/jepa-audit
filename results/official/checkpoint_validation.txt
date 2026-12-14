@@ -1,0 +1,12 @@
+./intact/four_task/seed3072/pusht/weights_epoch_1.pt: OK
+./intact/four_task/seed3072/tworoom/weights_epoch_1.pt: OK
+./intact/four_task/seed3073/pusht/weights_epoch_1.pt: OK
+./intact/four_task/seed3073/tworoom/weights_epoch_1.pt: OK
+./intact/four_task/seed3074/pusht/weights_epoch_1.pt: OK
+./intact/four_task/seed3074/tworoom/weights_epoch_1.pt: OK
+./intact/single_task/seed3072/pusht/weights_epoch_1.pt: OK
+./intact/single_task/seed3072/tworoom/weights_epoch_1.pt: OK
+./intact/single_task/seed3073/pusht/weights_epoch_1.pt: OK
+./intact/single_task/seed3073/tworoom/weights_epoch_1.pt: OK
+./intact/single_task/seed3074/pusht/weights_epoch_1.pt: OK
+./intact/single_task/seed3074/tworoom/weights_epoch_1.pt: OK

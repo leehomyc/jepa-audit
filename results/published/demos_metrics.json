@@ -1,0 +1,81 @@
+{
+  "demo1_identical_frame_branching": {
+    "frame0_l1_diff_0_vs_1": 0.0,
+    "frame0_l1_diff_0_vs_2": 0.0,
+    "branches": [
+      {
+        "instruction": "put the bowl on the stove",
+        "success": true,
+        "steps": 95,
+        "mean_speed_cms": 18.04,
+        "terminal_eef_pos": [
+          -0.22769999504089355,
+          0.2624000012874603,
+          0.9733999967575073
+        ]
+      },
+      {
+        "instruction": "turn on the stove",
+        "success": false,
+        "steps": 220,
+        "mean_speed_cms": 4.58,
+        "terminal_eef_pos": [
+          -0.39959999918937683,
+          0.24379999935626984,
+          0.9402999877929688
+        ]
+      },
+      {
+        "instruction": "put the bowl on the plate",
+        "success": true,
+        "steps": 84,
+        "mean_speed_cms": 17.7,
+        "terminal_eef_pos": [
+          0.06639999896287918,
+          0.02889999933540821,
+          0.9478999972343445
+        ]
+      }
+    ]
+  },
+  "demo2_unseen_adverb_speed": [
+    {
+      "label": "Slow / Gentle (Unseen)",
+      "prompt": "carefully and gently, open the middle drawer of the cabinet",
+      "success": false,
+      "steps": 340,
+      "mean_speed_cms": 2.04,
+      "jerk": 0.0717
+    },
+    {
+      "label": "Steady / Normal (Unseen)",
+      "prompt": "steadily, not too slow, open the middle drawer of the cabinet",
+      "success": false,
+      "steps": 340,
+      "mean_speed_cms": 3.57,
+      "jerk": 0.1828
+    },
+    {
+      "label": "Fast / Urgent (Unseen)",
+      "prompt": "hurry, rapidly open the middle drawer of the cabinet",
+      "success": true,
+      "steps": 122,
+      "mean_speed_cms": 8.95,
+      "jerk": 0.3629
+    }
+  ],
+  "demo3_live_reversal": {
+    "switched_at_step": 106,
+    "eef_disp_forward_m": [
+      0.261,
+      0.213,
+      -0.2557
+    ],
+    "eef_disp_reversal_m": [
+      0.0669,
+      -0.1221,
+      0.0042
+    ],
+    "forward_vs_reversal_3d_dot": -0.00962
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "visual_intact": {
+    "alignment": {
+      "val_tangent_cos": 0.3310320771396315,
+      "val_tangent_cka": 0.1986502707004547,
+      "retrieval_r1_all_suites": 0.0,
+      "retrieval_r1_libero_goal": 0.0,
+      "encoder_eff_rank": 55.24128723144531,
+      "projector_eff_rank": 29.219127655029297
+    }
+  },
+  "frame_align": {
+    "alignment": {
+      "val_tangent_cos": 0.27407897875527854,
+      "val_tangent_cka": 0.24240189790725708,
+      "retrieval_r1_all_suites": 0.9625,
+      "retrieval_r1_libero_goal": 0.95,
+      "encoder_eff_rank": 24.39107322692871,
+      "projector_eff_rank": 22.874248504638672
+    },
+    "counterfactual_reversal": {
+      "overall_motor_reversal_rate": 0.0,
+      "overall_latent_reversal_rate": 0.0,
+      "categories": {
+        "turn_on_off": {
+          "label": "Turn On vs\nTurn Off",
+          "n": 30,
+          "motor_reversal_rate": 0.0,
+          "latent_reversal_rate": 0.0,
+          "mean_pos_neg_action_cos": 0.9998606145381927
+        },
+        "pick_up_put_down": {
+          "label": "Pick Up vs\nPut Down",
+          "n": 30,
+          "motor_reversal_rate": 0.0,
+          "latent_reversal_rate": 0.0,
+          "mean_pos_neg_action_cos": 0.9989095846811931
+        },
+        "push_pull": {
+          "label": "Push Away vs\nPull Back",
+          "n": 30,
+          "motor_reversal_rate": 0.0,
+          "latent_reversal_rate": 0.0,
+          "mean_pos_neg_action_cos": 0.9980021278063457
+        },
+        "put_in_take_out": {
+          "label": "Put In vs\nTake Out",
+          "n": 30,
+          "motor_reversal_rate": 0.0,
+          "latent_reversal_rate": 0.0,
+          "mean_pos_neg_action_cos": 0.9999197443326314
+        },
+        "open_close": {
+          "label": "Open vs\nClose",
+          "n": 30,
+          "motor_reversal_rate": 0.0,
+          "latent_reversal_rate": 0.0,
+          "mean_pos_neg_action_cos": 0.9975610752900441
+        },
+        "left_right": {
+          "label": "Move Left vs\nMove Right",
+          "n": 30,
+          "motor_reversal_rate": 0.0,
+          "latent_reversal_rate": 0.0,
+          "mean_pos_neg_action_cos": 0.999934583902359
+        }
+      }
+    },
+    "unseen_adverb_scaling": {
+      "unseen_adverb_scaling_accuracy": 0.29375,
+      "mean_fast_to_slow_motor_speed_ratio": 1.0201019637702575,
+      "mean_fast_to_slow_tangent_norm_ratio": 1.0098018629933463,
+      "num_trials": 160
+    }
+  },
+  "platonic_intact": {
+    "alignment": {
+      "val_tangent_cos": 0.7305153743247501,
+      "val_tangent_cka": 0.7249798774719238,
+      "retrieval_r1_all_suites": 0.925,
+      "retrieval_r1_libero_goal": 1.0,
+      "encoder_eff_rank": 27.6697998046875,
+      "projector_eff_rank": 1.9787958860397339
+    },
+    "counterfactual_reversal": {
+      "overall_motor_reversal_rate": 0.6555555555555556,
+      "overall_latent_reversal_rate": 0.85,
+      "categories": {
+        "turn_on_off": {
+          "label": "Turn On vs\nTurn Off",
+          "n": 30,
+          "motor_reversal_rate": 0.43333333333333335,
+          "latent_reversal_rate": 1.0,
+          "mean_pos_neg_action_cos": -0.5560007316370805
+        },
+        "pick_up_put_down": {
+          "label": "Pick Up vs\nPut Down",
+          "n": 30,
+          "motor_reversal_rate": 0.8666666666666667,
+          "latent_reversal_rate": 1.0,
+          "mean_pos_neg_action_cos": -0.6322111378113429
+        },
+        "push_pull": {
+          "label": "Push Away vs\nPull Back",
+          "n": 30,
+          "motor_reversal_rate": 0.9666666666666667,
+          "latent_reversal_rate": 1.0,
+          "mean_pos_neg_action_cos": -0.8755255363881588
+        },
+        "put_in_take_out": {
+          "label": "Put In vs\nTake Out",
+          "n": 30,
+          "motor_reversal_rate": 0.9666666666666667,
+          "latent_reversal_rate": 1.0,
+          "mean_pos_neg_action_cos": -0.7917097608248392
+        },
+        "open_close": {
+          "label": "Open vs\nClose",
+          "n": 30,
+          "motor_reversal_rate": 0.03333333333333333,
+          "latent_reversal_rate": 0.1,
+          "mean_pos_neg_action_cos": 0.8795668701330821
+        },
+        "left_right": {
+          "label": "Move Left vs\nMove Right",
+          "n": 30,
+          "motor_reversal_rate": 0.6666666666666666,
+          "latent_reversal_rate": 1.0,
+          "mean_pos_neg_action_cos": -0.2945956071217855
+        }
+      }
+    },
+    "unseen_adverb_scaling": {
+      "unseen_adverb_scaling_accuracy": 0.20625,
+      "mean_fast_to_slow_motor_speed_ratio": 1.009196686801669,
+      "mean_fast_to_slow_tangent_norm_ratio": 1.0945045744932087,
+      "num_trials": 160
+    }
+  },
+  "no_cka": {
+    "alignment": {
+      "val_tangent_cos": 0.7380216633202508,
+      "val_tangent_cka": 0.7218236327171326,
+      "retrieval_r1_all_suites": 0.93125,
+      "retrieval_r1_libero_goal": 1.0,
+      "encoder_eff_rank": 21.9193115234375,
+      "projector_eff_rank": 1.6857478618621826
+    },
+    "counterfactual_reversal": {
+      "overall_motor_reversal_rate": 0.6777777777777778,
+      "overall_latent_reversal_rate": 0.8444444444444444,
+      "categories": {
+        "turn_on_off": {
+          "label": "Turn On vs\nTurn Off",
+          "n": 30,
+          "motor_reversal_rate": 0.5,
+          "latent_reversal_rate": 1.0,
+          "mean_pos_neg_action_cos": -0.6403408154845238
+        },
+        "pick_up_put_down": {
+          "label": "Pick Up vs\nPut Down",
+          "n": 30,
+          "motor_reversal_rate": 0.8666666666666667,
+          "latent_reversal_rate": 1.0,
+          "mean_pos_neg_action_cos": -0.6679396703839302
+        },
+        "push_pull": {
+          "label": "Push Away vs\nPull Back",
+          "n": 30,
+          "motor_reversal_rate": 0.9666666666666667,
+          "latent_reversal_rate": 1.0,
+          "mean_pos_neg_action_cos": -0.8791564968725045
+        },
+        "put_in_take_out": {
+          "label": "Put In vs\nTake Out",
+          "n": 30,
+          "motor_reversal_rate": 0.9666666666666667,
+          "latent_reversal_rate": 1.0,
+          "mean_pos_neg_action_cos": -0.7970269352197648
+        },
+        "open_close": {
+          "label": "Open vs\nClose",
+          "n": 30,
+          "motor_reversal_rate": 0.03333333333333333,
+          "latent_reversal_rate": 0.06666666666666667,
+          "mean_pos_neg_action_cos": 0.8888691170761983
+        },
+        "left_right": {
+          "label": "Move Left vs\nMove Right",
+          "n": 30,
+          "motor_reversal_rate": 0.7333333333333333,
+          "latent_reversal_rate": 1.0,
+          "mean_pos_neg_action_cos": -0.45251780847708384
+        }
+      }
+    },
+    "unseen_adverb_scaling": {
+      "unseen_adverb_scaling_accuracy": 0.18125,
+      "mean_fast_to_slow_motor_speed_ratio": 1.0146922510156475,
+      "mean_fast_to_slow_tangent_norm_ratio": 1.0899932620993122,
+      "num_trials": 160
+    }
+  },
+  "no_forward": {
+    "alignment": {
+      "val_tangent_cos": 0.6499754603098457,
+      "val_tangent_cka": 0.6599545478820801,
+      "retrieval_r1_all_suites": 0.95,
+      "retrieval_r1_libero_goal": 1.0,
+      "encoder_eff_rank": 77.0447998046875,
+      "projector_eff_rank": 52.59640121459961
+    },
+    "counterfactual_reversal": {
+      "overall_motor_reversal_rate": 0.7277777777777777,
+      "overall_latent_reversal_rate": 0.8333333333333334,
+      "categories": {
+        "turn_on_off": {
+          "label": "Turn On vs\nTurn Off",
+          "n": 30,
+          "motor_reversal_rate": 0.6,
+          "latent_reversal_rate": 1.0,
+          "mean_pos_neg_action_cos": -0.5553747271498044
+        },
+        "pick_up_put_down": {
+          "label": "Pick Up vs\nPut Down",
+          "n": 30,
+          "motor_reversal_rate": 0.9333333333333333,
+          "latent_reversal_rate": 1.0,
+          "mean_pos_neg_action_cos": -0.6964792934556802
+        },
+        "push_pull": {
+          "label": "Push Away vs\nPull Back",
+          "n": 30,
+          "motor_reversal_rate": 0.9666666666666667,
+          "latent_reversal_rate": 1.0,
+          "mean_pos_neg_action_cos": -0.8860282113154729
+        },
+        "put_in_take_out": {
+          "label": "Put In vs\nTake Out",
+          "n": 30,
+          "motor_reversal_rate": 0.9666666666666667,
+          "latent_reversal_rate": 1.0,
+          "mean_pos_neg_action_cos": -0.7949540048837662
+        },
+        "open_close": {
+          "label": "Open vs\nClose",
+          "n": 30,
+          "motor_reversal_rate": 0.03333333333333333,
+          "latent_reversal_rate": 0.0,
+          "mean_pos_neg_action_cos": 0.906896980603536
+        },
+        "left_right": {
+          "label": "Move Left vs\nMove Right",
+          "n": 30,
+          "motor_reversal_rate": 0.8666666666666667,
+          "latent_reversal_rate": 1.0,
+          "mean_pos_neg_action_cos": -0.598455095042785
+        }
+      }
+    },
+    "unseen_adverb_scaling": {
+      "unseen_adverb_scaling_accuracy": 0.1875,
+      "mean_fast_to_slow_motor_speed_ratio": 1.0120254158427235,
+      "mean_fast_to_slow_tangent_norm_ratio": 1.0907682808987587,
+      "num_trials": 160
+    }
+  }
+}

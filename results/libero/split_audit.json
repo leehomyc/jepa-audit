@@ -1,0 +1,968 @@
+{
+  "reversal": {
+    "turn_on_off": {
+      "n": 30,
+      "from_train": 0,
+      "unique_episodes": 8,
+      "selected": [
+        [
+          "turn on the stove",
+          20,
+          3
+        ],
+        [
+          "turn on the stove",
+          20,
+          45
+        ],
+        [
+          "turn on the stove",
+          21,
+          9
+        ],
+        [
+          "turn on the stove",
+          21,
+          51
+        ],
+        [
+          "turn on the stove",
+          22,
+          15
+        ],
+        [
+          "turn on the stove",
+          22,
+          57
+        ],
+        [
+          "turn on the stove",
+          23,
+          27
+        ],
+        [
+          "turn on the stove",
+          23,
+          72
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          20,
+          33
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          20,
+          87
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          20,
+          132
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          20,
+          177
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          20,
+          222
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          21,
+          6
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          21,
+          48
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          21,
+          99
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          21,
+          141
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          21,
+          186
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          21,
+          234
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          22,
+          42
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          22,
+          84
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          22,
+          126
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          22,
+          171
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          22,
+          213
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          23,
+          39
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          23,
+          81
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          23,
+          129
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          23,
+          171
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          23,
+          225
+        ],
+        [
+          "turn on the stove and put the moka pot on it",
+          23,
+          270
+        ]
+      ]
+    },
+    "pick_up_put_down": {
+      "n": 30,
+      "from_train": 22,
+      "unique_episodes": 30,
+      "selected": [
+        [
+          "pick up the black bowl between the plate and the ramekin and place it on the plate",
+          20,
+          45
+        ],
+        [
+          "pick up the black bowl from table center and place it on the plate",
+          21,
+          99
+        ],
+        [
+          "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+          22,
+          81
+        ],
+        [
+          "pick up the black bowl next to the plate and place it on the plate",
+          20,
+          114
+        ],
+        [
+          "pick up the black bowl next to the ramekin and place it on the plate",
+          22,
+          72
+        ],
+        [
+          "pick up the black bowl on the ramekin and place it on the plate",
+          21,
+          48
+        ],
+        [
+          "pick up the black bowl on the stove and place it on the plate",
+          21,
+          42
+        ],
+        [
+          "pick up the black bowl on the wooden cabinet and place it on the plate",
+          21,
+          57
+        ],
+        [
+          "pick up the black bowl between the plate and the ramekin and place it on the plate",
+          1,
+          45
+        ],
+        [
+          "pick up the black bowl between the plate and the ramekin and place it on the plate",
+          6,
+          84
+        ],
+        [
+          "pick up the black bowl between the plate and the ramekin and place it on the plate",
+          12,
+          51
+        ],
+        [
+          "pick up the black bowl between the plate and the ramekin and place it on the plate",
+          19,
+          54
+        ],
+        [
+          "pick up the black bowl from table center and place it on the plate",
+          5,
+          54
+        ],
+        [
+          "pick up the black bowl from table center and place it on the plate",
+          11,
+          57
+        ],
+        [
+          "pick up the black bowl from table center and place it on the plate",
+          17,
+          120
+        ],
+        [
+          "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+          2,
+          78
+        ],
+        [
+          "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+          7,
+          3
+        ],
+        [
+          "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+          11,
+          75
+        ],
+        [
+          "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+          16,
+          9
+        ],
+        [
+          "pick up the black bowl next to the cookie box and place it on the plate",
+          1,
+          75
+        ],
+        [
+          "pick up the black bowl next to the cookie box and place it on the plate",
+          8,
+          60
+        ],
+        [
+          "pick up the black bowl next to the cookie box and place it on the plate",
+          15,
+          66
+        ],
+        [
+          "pick up the black bowl next to the plate and place it on the plate",
+          1,
+          69
+        ],
+        [
+          "pick up the black bowl next to the plate and place it on the plate",
+          6,
+          99
+        ],
+        [
+          "pick up the black bowl next to the plate and place it on the plate",
+          13,
+          66
+        ],
+        [
+          "pick up the black bowl next to the plate and place it on the plate",
+          18,
+          63
+        ],
+        [
+          "pick up the black bowl next to the ramekin and place it on the plate",
+          4,
+          66
+        ],
+        [
+          "pick up the black bowl next to the ramekin and place it on the plate",
+          8,
+          72
+        ],
+        [
+          "pick up the black bowl next to the ramekin and place it on the plate",
+          14,
+          78
+        ],
+        [
+          "pick up the black bowl next to the ramekin and place it on the plate",
+          19,
+          81
+        ]
+      ]
+    },
+    "push_pull": {
+      "n": 30,
+      "from_train": 0,
+      "unique_episodes": 4,
+      "selected": [
+        [
+          "push the plate to the front of the stove",
+          20,
+          3
+        ],
+        [
+          "push the plate to the front of the stove",
+          20,
+          21
+        ],
+        [
+          "push the plate to the front of the stove",
+          20,
+          39
+        ],
+        [
+          "push the plate to the front of the stove",
+          20,
+          60
+        ],
+        [
+          "push the plate to the front of the stove",
+          20,
+          78
+        ],
+        [
+          "push the plate to the front of the stove",
+          20,
+          99
+        ],
+        [
+          "push the plate to the front of the stove",
+          20,
+          117
+        ],
+        [
+          "push the plate to the front of the stove",
+          20,
+          138
+        ],
+        [
+          "push the plate to the front of the stove",
+          20,
+          156
+        ],
+        [
+          "push the plate to the front of the stove",
+          21,
+          9
+        ],
+        [
+          "push the plate to the front of the stove",
+          21,
+          27
+        ],
+        [
+          "push the plate to the front of the stove",
+          21,
+          48
+        ],
+        [
+          "push the plate to the front of the stove",
+          21,
+          66
+        ],
+        [
+          "push the plate to the front of the stove",
+          21,
+          87
+        ],
+        [
+          "push the plate to the front of the stove",
+          21,
+          105
+        ],
+        [
+          "push the plate to the front of the stove",
+          21,
+          126
+        ],
+        [
+          "push the plate to the front of the stove",
+          22,
+          3
+        ],
+        [
+          "push the plate to the front of the stove",
+          22,
+          24
+        ],
+        [
+          "push the plate to the front of the stove",
+          22,
+          42
+        ],
+        [
+          "push the plate to the front of the stove",
+          22,
+          63
+        ],
+        [
+          "push the plate to the front of the stove",
+          22,
+          81
+        ],
+        [
+          "push the plate to the front of the stove",
+          22,
+          102
+        ],
+        [
+          "push the plate to the front of the stove",
+          22,
+          120
+        ],
+        [
+          "push the plate to the front of the stove",
+          23,
+          3
+        ],
+        [
+          "push the plate to the front of the stove",
+          23,
+          21
+        ],
+        [
+          "push the plate to the front of the stove",
+          23,
+          42
+        ],
+        [
+          "push the plate to the front of the stove",
+          23,
+          60
+        ],
+        [
+          "push the plate to the front of the stove",
+          23,
+          81
+        ],
+        [
+          "push the plate to the front of the stove",
+          23,
+          99
+        ],
+        [
+          "push the plate to the front of the stove",
+          23,
+          120
+        ]
+      ]
+    },
+    "put_in_take_out": {
+      "n": 30,
+      "from_train": 0,
+      "unique_episodes": 4,
+      "selected": [
+        [
+          "put the cream cheese in the bowl",
+          20,
+          18
+        ],
+        [
+          "put the cream cheese in the bowl",
+          20,
+          24
+        ],
+        [
+          "put the cream cheese in the bowl",
+          20,
+          33
+        ],
+        [
+          "put the cream cheese in the bowl",
+          20,
+          42
+        ],
+        [
+          "put the cream cheese in the bowl",
+          20,
+          51
+        ],
+        [
+          "put the cream cheese in the bowl",
+          20,
+          78
+        ],
+        [
+          "put the cream cheese in the bowl",
+          21,
+          12
+        ],
+        [
+          "put the cream cheese in the bowl",
+          21,
+          21
+        ],
+        [
+          "put the cream cheese in the bowl",
+          21,
+          27
+        ],
+        [
+          "put the cream cheese in the bowl",
+          21,
+          36
+        ],
+        [
+          "put the cream cheese in the bowl",
+          21,
+          45
+        ],
+        [
+          "put the cream cheese in the bowl",
+          21,
+          72
+        ],
+        [
+          "put the cream cheese in the bowl",
+          21,
+          81
+        ],
+        [
+          "put the cream cheese in the bowl",
+          21,
+          123
+        ],
+        [
+          "put the cream cheese in the bowl",
+          21,
+          147
+        ],
+        [
+          "put the cream cheese in the bowl",
+          22,
+          9
+        ],
+        [
+          "put the cream cheese in the bowl",
+          22,
+          18
+        ],
+        [
+          "put the cream cheese in the bowl",
+          22,
+          27
+        ],
+        [
+          "put the cream cheese in the bowl",
+          22,
+          36
+        ],
+        [
+          "put the cream cheese in the bowl",
+          22,
+          45
+        ],
+        [
+          "put the cream cheese in the bowl",
+          22,
+          72
+        ],
+        [
+          "put the cream cheese in the bowl",
+          23,
+          12
+        ],
+        [
+          "put the cream cheese in the bowl",
+          23,
+          18
+        ],
+        [
+          "put the cream cheese in the bowl",
+          23,
+          27
+        ],
+        [
+          "put the cream cheese in the bowl",
+          23,
+          36
+        ],
+        [
+          "put the cream cheese in the bowl",
+          23,
+          63
+        ],
+        [
+          "put the cream cheese in the bowl",
+          23,
+          72
+        ],
+        [
+          "put the cream cheese in the bowl",
+          23,
+          111
+        ],
+        [
+          "put the cream cheese in the bowl",
+          23,
+          120
+        ],
+        [
+          "put the cream cheese in the bowl",
+          23,
+          138
+        ]
+      ]
+    },
+    "open_close": {
+      "n": 30,
+      "from_train": 0,
+      "unique_episodes": 4,
+      "selected": [
+        [
+          "open the middle drawer of the cabinet",
+          20,
+          3
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          20,
+          18
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          20,
+          33
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          20,
+          51
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          20,
+          66
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          20,
+          84
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          20,
+          99
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          21,
+          9
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          21,
+          24
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          21,
+          42
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          21,
+          57
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          21,
+          72
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          21,
+          90
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          21,
+          105
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          22,
+          3
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          22,
+          18
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          22,
+          36
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          22,
+          51
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          22,
+          69
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          22,
+          84
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          22,
+          99
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          22,
+          117
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          23,
+          12
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          23,
+          30
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          23,
+          45
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          23,
+          63
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          23,
+          78
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          23,
+          96
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          23,
+          111
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          23,
+          129
+        ]
+      ]
+    },
+    "left_right": {
+      "n": 30,
+      "from_train": 0,
+      "unique_episodes": 29,
+      "selected": [
+        [
+          "open the middle drawer of the cabinet",
+          20,
+          39
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          21,
+          66
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          22,
+          75
+        ],
+        [
+          "open the middle drawer of the cabinet",
+          23,
+          66
+        ],
+        [
+          "open the top drawer and put the bowl inside",
+          20,
+          24
+        ],
+        [
+          "open the top drawer and put the bowl inside",
+          21,
+          6
+        ],
+        [
+          "open the top drawer and put the bowl inside",
+          22,
+          9
+        ],
+        [
+          "open the top drawer and put the bowl inside",
+          22,
+          150
+        ],
+        [
+          "open the top drawer and put the bowl inside",
+          23,
+          72
+        ],
+        [
+          "push the plate to the front of the stove",
+          20,
+          54
+        ],
+        [
+          "push the plate to the front of the stove",
+          21,
+          48
+        ],
+        [
+          "push the plate to the front of the stove",
+          22,
+          27
+        ],
+        [
+          "push the plate to the front of the stove",
+          23,
+          15
+        ],
+        [
+          "put the bowl on the plate",
+          20,
+          9
+        ],
+        [
+          "put the bowl on the plate",
+          22,
+          21
+        ],
+        [
+          "put the bowl on the stove",
+          20,
+          72
+        ],
+        [
+          "put the bowl on the stove",
+          22,
+          60
+        ],
+        [
+          "put the bowl on top of the cabinet",
+          20,
+          72
+        ],
+        [
+          "put the bowl on top of the cabinet",
+          22,
+          66
+        ],
+        [
+          "put the cream cheese in the bowl",
+          20,
+          36
+        ],
+        [
+          "put the cream cheese in the bowl",
+          22,
+          9
+        ],
+        [
+          "put the cream cheese in the bowl",
+          23,
+          138
+        ],
+        [
+          "put the wine bottle on the rack",
+          21,
+          57
+        ],
+        [
+          "put the wine bottle on the rack",
+          22,
+          111
+        ],
+        [
+          "put the wine bottle on the rack",
+          23,
+          138
+        ],
+        [
+          "put the wine bottle on top of the cabinet",
+          20,
+          78
+        ],
+        [
+          "put the wine bottle on top of the cabinet",
+          22,
+          57
+        ],
+        [
+          "put the wine bottle on top of the cabinet",
+          23,
+          90
+        ],
+        [
+          "turn on the stove",
+          21,
+          12
+        ],
+        [
+          "turn on the stove",
+          23,
+          42
+        ]
+      ]
+    }
+  },
+  "overlap_with_train_demos_20_to_33": {
+    "libero_spatial": {
+      "n_files": 10,
+      "same_initial_states": 0,
+      "same_action_arrays": 0
+    },
+    "libero_object": {
+      "n_files": 10,
+      "same_initial_states": 0,
+      "same_action_arrays": 0
+    },
+    "libero_goal": {
+      "n_files": 10,
+      "same_initial_states": 0,
+      "same_action_arrays": 0
+    },
+    "libero_10": {
+      "n_files": 10,
+      "same_initial_states": 0,
+      "same_action_arrays": 0
+    }
+  }
+}
