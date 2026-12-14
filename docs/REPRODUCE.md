@@ -27,7 +27,7 @@ GPU=0 bash experiments/run_official.sh "$SCRATCH/direct"
 deactivate
 ```
 
-The release used the original evaluator for Direct runs and an isolated copy for interventions. The packer matches all 100 slots across each evaluation seed, validates the original success counts, traces and episode metadata, then writes `scores/trials.csv`. It excludes exploratory smoke tests and random-policy runs. The latter lacked usable episode records. The package includes independently verifiable per-trial identifiers, with machine-specific paths removed.
+The release used the original evaluator for Direct runs and an isolated copy for interventions. The packer matches all 100 slots across each evaluation seed, validates the original success counts, traces and episode metadata, then writes `scores/trials.csv`. The packer excludes exploratory smoke tests and random-policy runs. The separate random-policy extractor reads `metrics.episode_successes` because the random policy leaves `episodes` empty. The package includes independently verifiable per-trial identifiers, with machine-specific paths removed.
 
 ## Language reconstruction and ablations
 
@@ -44,11 +44,11 @@ python experiments/pack_libero.py "$SCRATCH/libero" --out "$SCRATCH/recomputed"
 deactivate
 ```
 
-Review the outputs in scratch before comparing to the checked-in snapshot. To compute a new summary without changing the snapshot, copy `verify.py` into an empty folder, copy the contents of `$SCRATCH/recomputed` to its `results` subdirectory, and add the generated `trials.csv` under `results/official`. Run that copy of `verify.py --write`. Match the actual evaluator results, not rounded README percentages. Exact agreement is not guaranteed across devices and library builds. The upstream trainer seeds Python, NumPy and Torch but does not force deterministic kernels. We have tested the underlying experiments on the run machine and checked the packaged data locally. We have not tested a full fresh install on a second host.
+Review the outputs in scratch before comparing to the checked-in snapshot. To compute a new summary without changing the snapshot, copy `verify.py` into an empty folder, copy the contents of `$SCRATCH/recomputed` to its `results` subdirectory, and add the generated `trials.csv` under `results/official`. Also supply `results/sun/random_policy.csv` and `results/libero/trivial_baselines.json` from the checks below. Run that copy of `verify.py --write`. Match the actual evaluator results, not rounded README percentages. Exact agreement is not guaranteed across devices and library builds. The upstream trainer seeds Python, NumPy and Torch but does not force deterministic kernels. We have tested the underlying experiments on the run machine and checked the packaged data locally. We have not tested a full fresh install on a second host.
 
 ## Announcement checks
 
-The random-policy floor reruns the release's evaluator with `policy=random` on evaluation seeds 0, 1 and 42 ([random_policy.py](../experiments/sun/random_policy.py), in the Direct environment above, with `JEPA_WORK` pointing at the same SADL checkout and datasets). The trivial cosine predictors run from the `open_solved_jepa` checkout on its trained checkpoints ([trivial_baselines.py](../experiments/trivial_baselines.py)). The RoboTwin retraining needs its own two environments, described in [experiments/robotwin](../experiments/robotwin/README.md).
+The random-policy floor reruns the release's evaluator with `policy=random` on evaluation seeds 0, 1 and 42 ([random_policy.py](../experiments/sun/random_policy.py), in the Direct environment above, with `JEPA_WORK` pointing at the same SADL checkout and datasets via `ln -s "$SCRATCH/direct" "$SCRATCH/sun"` and `export JEPA_WORK="$SCRATCH"`). The trivial cosine predictors run from the `open_solved_jepa` checkout on its trained checkpoints ([trivial_baselines.py](../experiments/trivial_baselines.py)). The RoboTwin retraining needs its own two environments, described in [experiments/robotwin](../experiments/robotwin/README.md).
 
 ## Pinned inputs and attribution
 

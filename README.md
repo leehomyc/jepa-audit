@@ -21,14 +21,14 @@ We count a return after at least 2 cm forward and 2 cm back along the table’s 
 
 ## What did the announcement itself show?
 
-No paper, code or checkpoint exists yet for the new claim. The one robot video in circulation shows two PiPER arms handing a red block onto a blue pad. Chat screenshots relayed with it describe an **18M-parameter model with no language** (没有语言), trained only on RoboTwin `handover_block` simulation demos ("ten-plus is enough") and run zero-shot on real arms. That describes the published visual-goal INTACT method on a new task. With this task's actions, the release's paper configuration of INTACT has 21.1M parameters. Nothing in the demo tests language or multimodality. The sources are secondhand, so we grade each one.
+As of December 14, we could not verify a public release of the newly announced model. Screenshots relayed with two handover clips describe an **18M-parameter model with no language** (没有语言). The clips and screenshots are secondhand. The task resembles RoboTwin `handover_block`. Neither the model architecture nor a language effect can be identified from these clips. Taken at face value, the author's own description rules language out of this demo, so it cannot support the multimodal claim.
 
-We retrained that recipe in simulation with the unmodified SADL release code, on the first 10 and on all 50 RoboTwin PiPER demos, and are evaluating it closed-loop, including a block moved mid-episode.
+Our separate simulation experiment uses the 9.1M shared-core SADL configuration with 10 and 50 demonstrations. The paper configuration would have 21.1M parameters for this action space. Neither number establishes which system produced the clips. The six entries below are planned conditions. We will report paired results after checking completion and errors.
 
 | Demonstrations | Final goal | Subgoal | Moved block |
 |---|---:|---:|---:|
-| 10 | running | running | running |
-| 50 | running | running | running |
+| 10 | pending | pending | pending |
+| 50 | pending | pending | pending |
 
 [Evidence ledger, protocol and parameter count](docs/ANNOUNCEMENT.md) · [RoboTwin scripts](experiments/robotwin)
 

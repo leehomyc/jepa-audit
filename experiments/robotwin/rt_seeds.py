@@ -3,6 +3,7 @@
 an expert success before an episode counts. Usage: rt_seeds.py <worker> <n_workers> <attempts_per_worker> <out_dir>"""
 import sys, time, json, os, numpy as np
 w, nw, K, out = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
+out = os.path.abspath(out)  # The shared evaluator changes the working directory.
 sys.argv = ["x", "--sock", "none", "--out", "/tmp/none.json", "--seed-dir", "none"]
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rt_eval.py")).read().split("args, step_lim = load_args")[0])
 args, step_lim = load_args("piper_clean")

@@ -91,7 +91,7 @@ for seed in pool:
     try:
         env.setup_demo(now_ep_num=len(rows), seed=seed, is_test=True, **args)
     except Exception as e:
-        print("setup error", seed, e, flush=True); continue
+        raise RuntimeError(f"setup error for seed {seed}") from e
     env.step_lim = step_lim
     hist = np.zeros((5, 14), np.float32)
     record = len(rows) < a.videos; video = []; perturb = None; plans = 0; diag = []
@@ -108,7 +108,8 @@ for seed in pool:
                 env.take_action(act.astype(np.float64), action_type="qpos")
                 hist = np.concatenate([hist[1:], act[None]], 0)
                 if record:
-                    video.append(head(env))
+                    # Keep the actual goal tensor fixed until the next replan.
+                    video.append((head(env), g))
                 if env.eval_success or env.take_action_cnt >= env.step_lim:
                     break
     except Exception as e:
@@ -124,15 +125,16 @@ for seed in pool:
     print(json.dumps(rows[-1]), flush=True)
     if record and video:
         os.makedirs(vid_dir, exist_ok=True)
-        h, w = video[0].shape[:2]
+        h, w = video[0][0].shape[:2]
         vw = cv2.VideoWriter(f"{vid_dir}/seed{seed}_{'succ' if succ else 'fail'}.mp4", cv2.VideoWriter_fourcc(*"mp4v"), 30, (w * 2, h))
-        g_img = cv2.resize(frames[-1], (w, h))
-        for i, f in enumerate(video):
-            gi = g_img if a.goal == "final" else cv2.resize(frames[min(i + a.sub_offset, len(frames) - 1)], (w, h))
+        for f, seen_goal in video:
+            gi = cv2.resize(seen_goal, (w, h))
             vw.write(np.concatenate([f, gi], 1)[..., ::-1])
         vw.release()
     json.dump(dict(goal=a.goal, perturb=a.perturb, n=len(rows), successes=sum(r["success"] for r in rows),
                    success_rate=100.0 * sum(r["success"] for r in rows) / len(rows), episodes=rows),
               open(a.out, "w"), indent=1)
 conn.send({"cmd": "close"})
+if len(rows) != len(pool) or any(row["error"] for row in rows):
+    raise RuntimeError("Incomplete or errored shard. Inspect per-seed records before aggregation.")
 print("DONE", a.goal, a.perturb, sum(r["success"] for r in rows), "/", len(rows))

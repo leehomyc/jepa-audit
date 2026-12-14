@@ -9,7 +9,8 @@ mkdir -p runs_rt
 while read cell h5 ep; do
   [ -f runs_rt/$cell/COMPLETE.json ] && continue
   python -m torch.distributed.run --standalone --nproc_per_node=4 train_rt.py $cell $R/data_rt/$h5 $R/runs_rt/$cell $ep \
-    > runs_rt/$cell.log 2>&1 || { echo "FAILED $cell"; tail -30 runs_rt/$cell.log; }
+    > runs_rt/$cell.log 2>&1 || { echo "FAILED $cell"; tail -30 runs_rt/$cell.log; exit 1; }
+  test -s "runs_rt/$cell/COMPLETE.json" || exit 1
   echo "DONE $cell $(date)"
 done <<LIST
 INTACT_HO10_S3072 handover_piper_10.h5 320
