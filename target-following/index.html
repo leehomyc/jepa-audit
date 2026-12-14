@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did the controller reach the new goal? · JEPA under test</title>
+<meta name="description" content="We replayed 1,800 pairs with the same states, targets and time budgets. What changes when a JEPA controller sees its new destination?">
+<meta property="og:title" content="Did the controller reach the new goal?">
+<meta property="og:description" content="A goal swap, scored against both targets. TwoRoom and PushT using three released INTACT + SADL checkpoints per task.">
+<meta property="og:image" content="https://hyang.org/jepa-audit/target-following/scores.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}html{background:#0c202c;color:#f6f5ef;--sky:#7be5c1;--rust:#ffb460;--dim:#bacece;--rule:#385361;--ink:#0c202c}body{margin:auto;width:min(92%,1140px);font:18px/1.54 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--sky);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:white}
+nav,footer,.row,.tabs{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}nav{min-height:80px;border-bottom:1px solid var(--rule)}nav a,footer a{font-size:.9em}nav b,.tag,th{font:600 13px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.095em}nav b:before{content:'';background:var(--rust);margin-right:11px;width:12px;height:12px;display:inline-block}
+h1,h2{font-family:Georgia,serif;line-height:1.05;letter-spacing:-.033em;text-wrap:balance}h1{font-size:clamp(46px,5.3vw,78px);margin:.32em 0}h2{font-size:clamp(34px,3.9vw,55px);margin:0 0 .48em}
+section{padding:52px 0;border-bottom:1px solid var(--rule)}.split{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}.tag,small,figcaption,footer,p{color:var(--dim)}.tag{color:var(--rust)}p{margin:1em 0;max-width:70ch}strong{color:white}.count{font-size:clamp(40px,4.65vw,67px);font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.count span,.mint{color:var(--sky)}.count em,.amber{color:var(--rust);font-style:normal}figure{margin:0}video{border:1px solid var(--rule);border-radius:12px;display:block;width:100%;aspect-ratio:1}figcaption{font-size:14px;margin-top:12px}button{appearance:none;border:1px solid #6c8b94;background:transparent;color:white;border-radius:99px;padding:11px 16px;font:600 16px/1.1 inherit;font-family:inherit;font-size:16px;cursor:pointer}button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--ink)}button:hover{border-color:white}.tabs{justify-content:flex-start;margin:28px 0;gap:8px}.bar{width:100%;height:22px;background:#25404c;margin:7px 0 19px;border-radius:3px;overflow:hidden}.bar div{height:100%;background:var(--sky)}.bar .sw{background:var(--rust)}.row{font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}.barwrap{display:grid;grid-template-columns:1fr .85fr;gap:6%;align-items:center}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th{color:var(--dim)}td,th{padding:12px 0;border-bottom:1px solid var(--rule)}td:last-child,th:last-child{text-align:right}#effect{font-size:22px;line-height:1.45;margin:0}.results{margin-top:26px}strong.stat{color:var(--sky)}details{margin:20px 0}summary{cursor:pointer;color:var(--sky)}code{font-size:85%;overflow-wrap:anywhere}footer{padding:34px 0 56px}a,button,summary{touch-action:manipulation}
+@media(max-width:795px){body{width:90%;font-size:17px}.split,.barwrap{grid-template-columns:1fr;gap:24px}section{padding:32px 0}nav{min-height:68px}nav b,.tag,th{font-size:11px}button{padding:10px 11px;font-size:15px}.row{font-size:16px}.tabs{margin:20px 0;gap:5px}.count{font-size:clamp(40px,10vw,68px)}.row{gap:4px}td{font-size:16px}#effect{font-size:19px}#context{margin-bottom:0}figcaption{font-size:13px}}
+
+.figure{display:grid;grid-template-columns:1fr 1fr;gap:7%;margin:20px 0}
+.figure h3{font:600 27px Georgia,serif;margin:0 0 22px}
+figure, .figure>div, .split>div{min-width:0}
+.bar .a{background:#84d6fd}.bar .b{background:var(--sky)}
+.sky{color:#84d6fd}.figure small{font-size:16px}
+.row{font-size:17px}.row b{font-variant-numeric:tabular-nums}
+h1{font-size:clamp(43px,4.85vw,69px)}.lines{margin:24px 0}
+.lines .row{padding:12px 0;border-top:1px solid var(--rule);font-size:clamp(18px,1.8vw,26px)}
+td:not(:first-child),th:not(:first-child){text-align:right}
+td,th{line-height:1.3}td:first-child{padding-right:10px}
+@media(max-width:920px){.figure{grid-template-columns:1fr;gap:16px}.row{font-size:16px}}
+@media(max-width:500px){td,th{font-size:14px;letter-spacing:0;text-transform:none}th{font-size:12px}p{font-size:16px}}
+</style>
+<nav><b>JEPA under test</b><a href="https://github.com/leehomyc/jepa-audit/tree/main/target-following">Code &amp; data ↗</a></nav>
+<main>
+<section class="split">
+<div><span class="tag">Goal swap · follow-up experiment</span>
+<h1>Did it reach the new goal?</h1>
+<p>We gave a robot controller a different picture of where to go. In the <a href="../goal-swap/">first experiment</a> we still scored it against the old goal. This time we scored both runs against the new one.</p>
+<div class="lines"><div class="row"><b>TwoRoom</b><b><span class="sky">20.3%</span> → <span class="mint">87.7%</span></b></div><div class="row"><b>PushT</b><b><span class="sky">0.8%</span> → <span class="mint">4.6%</span></b></div></div>
+<p>Success reaching the same new target when the model saw the original image <span class="sky">A</span> → the replacement image <strong class="mint">B</strong>.</p>
+<a href="follow.mp4">Download the video</a> &nbsp; · &nbsp; <a href="pairs.csv">1,800 pairs</a></div>
+<figure><video playsinline muted loop autoplay controls poster="replay.png" src="follow.mp4" aria-label="TwoRoom agents start side by side. The right agent goes through the door and reaches the ring. In the PushT example both miss the replacement target."></video>
+<figcaption>Recorded simulations. The ring marks the scoring region in TwoRoom. We added it to the replay after evaluation. The thumbnails show the actual goal inputs.</figcaption></figure>
+</section>
+<section><h2>Same target. Different picture.</h2>
+<p>For each start we ran the same checkpoint twice for 50 actions. The blue bar counts visits to B when the model saw A. The green bar counts visits to B when it saw B. Choose a checkpoint and compare any visit to B with the final position at step 50. The final-position check was added after the primary analysis.</p>
+<div class="tabs" aria-label="Training seed"><button aria-pressed="true">All three</button><button>3072</button><button>3073</button><button>3074</button></div>
+<div class="tabs" aria-label="Scoring window"><button data-final="0" aria-pressed="true">Any hit in 50 steps</button><button data-final="1">At step 50 only</button></div>
+<div class="figure" id="fig"  aria-live="polite"></div>
+<noscript>See the <a href="summary.json">per-seed counts</a>.</noscript>
+<p>We used 300 evaluation slots per task and repeated them across three multitask checkpoints. An episode can visit both goals. Some agents start near B. Removing starts that already meet B’s criterion gives <strong>14.7% → 86.7% on TwoRoom and 0.8% → 4.6% on PushT</strong>.</p>
+</section>
+<section><h2>What happened to the original goal?</h2>
+<p>We also scored these same trajectories against A. A random controller gets credit on 21% of the original TwoRoom slots. That makes it especially useful to compare the same controller with and without the new goal image.</p>
+<table><thead><tr><th>Task</th><th>A shown</th><th>B shown</th><th>Random</th></tr></thead><tbody><tr><td>TwoRoom</td><td>100.0%</td><td>43.6%</td><td>21.0%</td></tr><tr><td>PushT</td><td>85.9%</td><td>13.8%</td><td>3.3%</td></tr></tbody></table>
+<p><small>Each model column covers 900 rollouts. The random column uses one archived run per slot, 300 per task. All three columns score the original goal A. The random column is a separate reference.</small></p>
+</section>
+<section><h2>What the test can tell us</h2>
+<p>Changing the image steered the TwoRoom agent to the new destination far more often. On PushT, success on the replacement state stayed low. Pushing a block into a specific pose while positioning the pusher is different from steering a dot. A goal sampled from another demonstration may be unreachable in 50 actions. We did not test reachability for each pair.</p>
+<p>These are <a href="https://github.com/zju3dv/SADL/blob/45dc31a0c7019231932fe28dce28d49037a8cdda/RESULTS.md">released INTACT + SADL checkpoints</a> using visual goals and up to five prior actions. The tests do not evaluate the December multimodal announcement. The <a href="../">separate language experiments</a> used a community reconstruction.</p>
+<details><summary>How we controlled the starting state</summary>
+<p>A fresh replay exposed a small setup difference in PushT. In 213 of 900 pairs, identical dataset inputs led to slightly different physical starting poses after the simulator stepped during reset. The largest block-position discrepancy was 3.04 simulator units. We fixed the reset seed per slot and reran all 900 PushT pairs. The verifier checks equal initial poses. The original audit remains available with its original numbers.</p>
+<p>We kept every run active for the full 50 steps. In TwoRoom the agent must come within 16 units of its target. In PushT the joint position error of the pusher and block must be below 20 units and the orientation error below 20 degrees. We score the first hit at steps 1–50, even if the agent later leaves.</p>
+</details>
+<p><a href="summary.json">All results</a> · <a href="states.jsonl.gz">State trajectories</a> · <a href="https://github.com/leehomyc/jepa-audit/tree/main/target-following#reproduce">Reproduction guide</a></p></section>
+</main><footer>Independent replication · December 14, 2026 <a href="SHA256SUMS">Checksums</a></footer>
+<script>
+const data={"pusht":{"total":{"n":900,"AA":773,"AB":7,"BA":124,"BB":41,"delta_pp":3.78,"new_only":35,"lost":1,"both_original_and_replacement_when_swapped":24,"replacement_by_original_stop":20,"start_at_B":0,"BB_excluding_initial":41,"AB_excluding_initial":7,"AB_at50":3,"BB_at50":32,"gained_at50":29,"lost_at50":0,"first_plan_BB":15,"first_plan_AB":5,"reference_AA_mismatches":2,"reference_BA_trials":900,"reference_BA_mismatches":1},"by_train_seed":{"3072":{"n":300,"AA":256,"AB":2,"BA":40,"BB":13,"delta_pp":3.67,"new_only":11,"lost":0,"both_original_and_replacement_when_swapped":7,"replacement_by_original_stop":7,"start_at_B":0,"BB_excluding_initial":13,"AB_excluding_initial":2,"AB_at50":1,"BB_at50":9,"gained_at50":8,"lost_at50":0,"first_plan_BB":6,"first_plan_AB":2,"reference_AA_mismatches":1,"reference_BA_trials":300,"reference_BA_mismatches":1},"3073":{"n":300,"AA":258,"AB":2,"BA":46,"BB":13,"delta_pp":3.67,"new_only":11,"lost":0,"both_original_and_replacement_when_swapped":9,"replacement_by_original_stop":5,"start_at_B":0,"BB_excluding_initial":13,"AB_excluding_initial":2,"AB_at50":1,"BB_at50":10,"gained_at50":9,"lost_at50":0,"first_plan_BB":5,"first_plan_AB":2,"reference_AA_mismatches":1,"reference_BA_trials":300,"reference_BA_mismatches":0},"3074":{"n":300,"AA":259,"AB":3,"BA":38,"BB":15,"delta_pp":4.0,"new_only":13,"lost":1,"both_original_and_replacement_when_swapped":8,"replacement_by_original_stop":8,"start_at_B":0,"BB_excluding_initial":15,"AB_excluding_initial":3,"AB_at50":1,"BB_at50":13,"gained_at50":12,"lost_at50":0,"first_plan_BB":4,"first_plan_AB":1,"reference_AA_mismatches":0,"reference_BA_trials":300,"reference_BA_mismatches":0}},"start_slots":300,"distinct_starts":300,"random_A":10,"random_n":300,"BB_gain_all_three":7,"BB_loss_all_three":0},"tworoom":{"total":{"n":900,"AA":900,"AB":183,"BA":392,"BB":789,"delta_pp":67.33,"new_only":609,"lost":3,"both_original_and_replacement_when_swapped":343,"replacement_by_original_stop":501,"start_at_B":66,"BB_excluding_initial":723,"AB_excluding_initial":123,"AB_at50":73,"BB_at50":788,"gained_at50":718,"lost_at50":3,"first_plan_BB":519,"first_plan_AB":179,"reference_AA_mismatches":0,"reference_BA_trials":300,"reference_BA_mismatches":0},"by_train_seed":{"3072":{"n":300,"AA":300,"AB":58,"BA":132,"BB":263,"delta_pp":68.33,"new_only":206,"lost":1,"both_original_and_replacement_when_swapped":115,"replacement_by_original_stop":166,"start_at_B":22,"BB_excluding_initial":241,"AB_excluding_initial":38,"AB_at50":23,"BB_at50":262,"gained_at50":240,"lost_at50":1,"first_plan_BB":171,"first_plan_AB":58,"reference_AA_mismatches":0,"reference_BA_trials":300,"reference_BA_mismatches":0},"3073":{"n":300,"AA":300,"AB":61,"BA":129,"BB":264,"delta_pp":67.67,"new_only":204,"lost":1,"both_original_and_replacement_when_swapped":115,"replacement_by_original_stop":168,"start_at_B":22,"BB_excluding_initial":242,"AB_excluding_initial":41,"AB_at50":25,"BB_at50":264,"gained_at50":240,"lost_at50":1,"first_plan_BB":172,"first_plan_AB":60,"reference_AA_mismatches":0,"reference_BA_trials":0,"reference_BA_mismatches":0},"3074":{"n":300,"AA":300,"AB":64,"BA":131,"BB":262,"delta_pp":66.0,"new_only":199,"lost":1,"both_original_and_replacement_when_swapped":113,"replacement_by_original_stop":167,"start_at_B":22,"BB_excluding_initial":240,"AB_excluding_initial":44,"AB_at50":25,"BB_at50":262,"gained_at50":238,"lost_at50":1,"first_plan_BB":176,"first_plan_AB":61,"reference_AA_mismatches":0,"reference_BA_trials":0,"reference_BA_mismatches":0}},"start_slots":300,"distinct_starts":299,"random_A":63,"random_n":300,"BB_gain_all_three":190,"BB_loss_all_three":1}};
+const pct=(r,k)=>(100*r[k]/r.n).toFixed(1)+'%';
+let end=false,selected='All three';
+function show(key){
+ selected=key;
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.final==null?b.textContent===key:end===(b.dataset.final==='1'))));
+ const parts=[];
+ for (const [t,title] of [['tworoom','TwoRoom'],['pusht','PushT']]){
+  const d=data[t],source=key==='All three'?d.total:d.by_train_seed[key];
+  const r=end?{...source,AB:source.AB_at50,BB:source.BB_at50,new_only:source.gained_at50,lost:source.lost_at50}:source;
+  let piece='<div><h3>'+title+'</h3>';
+  for(const [name,k,c] of [['Shown A','AB','a'],['Shown B','BB','b']]){
+   piece+='<div class="row"><span>'+name+'</span><b>'+r[k]+' / '+r.n+' · '+pct(r,k)+'</b></div><div class="bar"><div class="'+c+'" style="width:'+100*r[k]/r.n+'%"></div></div>';
+  }
+  parts.push(piece+'<small>'+r.new_only+' gained a hit on B. '+r.lost+' lost one.</small></div>');
+ }
+ document.getElementById('fig').innerHTML=parts.join('');
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.final!=null){end=b.dataset.final==='1';show(selected)}else show(b.textContent)});show('All three');
+</script></html>

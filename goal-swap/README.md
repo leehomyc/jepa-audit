@@ -1,5 +1,7 @@
 # What if we swap the goal?
 
+> **Follow-up** · These records match starts by dataset ID, step and model inputs. A later replay found small differences in the physical pose after simulator reset. We now [control reset seeds and score both goals](../target-following/). The original GPU results below are preserved.
+
 [Watch the paired replay](https://hyang.org/jepa-audit/goal-swap/) · [Video](goal-swap.mp4) · [All 900 pairs](pairs.csv) · [Counts](summary.json)
 
 We ran 3,600 Direct trials across PushT and TwoRoom using the [INTACT + SADL release](https://github.com/zju3dv/SADL/blob/45dc31a0c7019231932fe28dce28d49037a8cdda/RESULTS.md). All four means we checked matched to the precision reported. Individual seed scores can differ. This follow-up asks how much the released PushT controller relies on the goal image.

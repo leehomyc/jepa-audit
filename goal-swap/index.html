@@ -22,11 +22,11 @@ section{padding:52px 0;border-bottom:1px solid var(--rule)}.split{display:grid;g
 <p>After the “solved JEPA” announcement, we tested Sun et al.’s earlier <strong>INTACT + SADL</strong> checkpoints. All four averages we checked matched the release. Then we gave the controller a goal image from a different rollout.</p>
 <div class="count"><span>85.7%</span> → <em>13.9%</em></div>
 <p id="context">Success on the original task, with the same 300 starts and three multitask checkpoints. The drop shows how much the policy relies on its visual goal. The new multimodal claim remains unverified.</p>
-<a href="goal-swap.mp4">Download video</a> &nbsp; · &nbsp; <a href="pairs.csv">All 900 pairs</a></div>
+<p><a href="../target-following/">Follow-up · Did it reach the new goal?</a></p><a href="goal-swap.mp4">Download video</a> &nbsp; · &nbsp; <a href="pairs.csv">All 900 pairs</a></div>
 <figure><video aria-label="Paired PushT simulation. The correct-goal run succeeds at step 25. The swapped-goal run misses after 50 steps." src="goal-swap.mp4" poster="pair.png" playsinline controls muted loop autoplay></video>
 <figcaption>First pair, episode 60 at step 79. The blue pusher moves the gray T. The thumbnails show the two goal inputs. Both runs are scored against the left target. The left panel freezes at success.</figcaption></figure></section>
 <section><h2>Did it hold across checkpoints?</h2>
-<p>Each checkpoint saw the same starts. Select a training seed to inspect the matched outcomes. We changed only the goal image supplied to the policy. The simulator kept its original success test.</p>
+<p>Each checkpoint used the same dataset starts. We changed the goal image supplied to the policy and kept the original success test. A later replay found small physical pose differences during simulator reset. The <a href="../target-following/">follow-up</a> fixes the reset seeds and scores both destinations.</p>
 <div class="tabs" aria-label="Training seed"><button>All three</button><button>3072</button><button>3073</button><button>3074</button></div>
 <div class="barwrap" aria-live="polite"><div>
 <div class="row"><span>Correct goal</span><span class="mint" id="a">771 / 900 · 85.7%</span></div><div class="bar"><div id="abar" style="width:85.67%"></div></div>
