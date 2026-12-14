@@ -358,6 +358,51 @@ def baselines():
     return out
 
 
+def robotwin():
+    # Sun's released INTACT trained on RoboTwin handover demos; every rollout and control.
+    with open(R / "robotwin/episodes.csv") as f:
+        eps = list(csv.DictReader(f))
+    cells = defaultdict(list)
+    for r in eps:
+        assert r["success"] in ("0", "1") and r["error"] == "" and r["steps"] == "800", r
+        cells[(r["model"], r["starts"], r["exec_actions"], r["goal"], r["perturb"])].append(r)
+    out = {"cells": {}}
+    for k, rows in sorted(cells.items()):
+        seeds = [r["seed"] for r in rows]
+        assert len(seeds) == len(set(seeds)), k
+        if k[4] == "move":
+            assert all(r["perturb_step"] == "30" and float(r["perturb_shift_cm"]) >= 8 for r in rows)
+        out["cells"]["/".join(k)] = dict(
+            n=len(rows),
+            successes=sum(int(r["success"]) for r in rows),
+            tipped=sum(float(r["box_end_z"]) < 0.8 for r in rows),
+        )
+    fresh = {k: {r["seed"] for r in v} for k, v in cells.items() if k[1] == "fresh"}
+    assert len(set(map(frozenset, fresh.values()))) == 1, "fresh cells must share one seed set"
+    out["rollouts"] = len(eps)
+    out["successes"] = sum(int(r["success"]) for r in eps)
+    out["fresh_seeds"] = len(next(iter(fresh.values())))
+    with open(R / "robotwin/replay.csv") as f:
+        rep = list(csv.DictReader(f))
+    out["expert_replay"] = dict(n=len(rep), successes=sum(int(r["success"]) for r in rep))
+    off = load(R / "robotwin/offline_error.json")["models"]
+    out["offline_gripper_25"] = {
+        f"{m}/{k}": dict(model=v["model_grip25"], hold=v["hold_grip25"])
+        for m, d in off.items()
+        for k, v in d.items()
+    }
+    out["offline_arm_25"] = {
+        f"{m}/{k}": dict(model=v["model_arm25"], hold=v["hold_arm25"])
+        for m, d in off.items()
+        for k, v in d.items()
+    }
+    with open(R / "robotwin/expert_frames.csv") as f:
+        out["expert_frames_now_vs_recorded"] = [
+            [int(r["seed"]), int(r["frames_now"]), int(r["frames_recorded"])] for r in csv.DictReader(f)
+        ]
+    return out
+
+
 def all_results():
     return dict(
         official=official(),
@@ -366,6 +411,7 @@ def all_results():
         plate=plate(),
         drawer=drawer(),
         baselines=baselines(),
+        robotwin=robotwin(),
     )
 
 
@@ -407,7 +453,10 @@ if __name__ == "__main__":
         print(m, d["total"], "/ 120", d["rate"], "%")
     for t, d in metrics["baselines"]["random_policy"].items():
         print(t, "random policy", d["successes"], "/ 300", d["rate"], "%")
+    rt = metrics["robotwin"]
+    print("RoboTwin handover", rt["successes"], "/", rt["rollouts"], "rollouts; expert replay",
+          rt["expert_replay"]["successes"], "/", rt["expert_replay"]["n"])
     print("Paired hand and plate checks", metrics["plate"])
     print(
-        "Verified 4,800 Direct trials, 600 random-policy trials, 720 LIBERO rollouts, 5 x 160 offline episodes plus 11 plate pairs and 40 drawer rollouts."
+        "Verified 4,800 Direct trials, 600 random-policy trials, 138 RoboTwin rollouts plus 10 expert replays, 720 LIBERO rollouts, 5 x 160 offline episodes plus 11 plate pairs and 40 drawer rollouts."
     )

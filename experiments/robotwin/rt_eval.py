@@ -23,7 +23,7 @@ from envs.utils.create_actor import UnStableError
 ap = argparse.ArgumentParser()
 ap.add_argument("--sock", required=True); ap.add_argument("--n", type=int, default=50)
 ap.add_argument("--seed", type=int, default=0); ap.add_argument("--goal", choices=["final", "sub"], default="final")
-ap.add_argument("--sub-offset", type=int, default=25); ap.add_argument("--perturb", choices=["none", "move"], default="none")
+ap.add_argument("--sub-offset", type=int, default=25); ap.add_argument("--exec-actions", type=int, default=25); ap.add_argument("--perturb", choices=["none", "move"], default="none")
 ap.add_argument("--perturb-at", type=int, default=30); ap.add_argument("--out", required=True)
 ap.add_argument("--videos", type=int, default=0); ap.add_argument("--seed-dir", required=True); ap.add_argument("--seed-list", default=None); ap.add_argument("--shard", type=int, default=0); ap.add_argument("--nshards", type=int, default=1); ap.add_argument("--task-config", default="piper_clean")
 a = ap.parse_args()
@@ -102,7 +102,7 @@ for seed in pool:
             g = goals[-1] if a.goal == "final" else goals[min(t + a.sub_offset, len(goals) - 1)]
             conn.send({"cmd": "act", "px": prep(rgb).tobytes(), "goal": g.tobytes(), "hist": hist.tobytes()})
             r = conn.recv(); plans += 1; diag.append(r["diag"])
-            for act in np.frombuffer(r["act"], np.float32).reshape(-1, 14):
+            for act in np.frombuffer(r["act"], np.float32).reshape(-1, 14)[: a.exec_actions]:
                 if a.perturb == "move" and perturb is None and env.take_action_cnt >= a.perturb_at:
                     perturb = move_block(env, rng) or {"skipped": "block already lifted", "step": env.take_action_cnt}
                 env.take_action(act.astype(np.float64), action_type="qpos")

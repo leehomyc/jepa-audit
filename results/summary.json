@@ -433,5 +433,140 @@
         "margin_over_momentum": 0.12296
       }
     }
+  },
+  "robotwin": {
+    "cells": {
+      "HO10/dataset_heldout/25/final/none": {
+        "n": 10,
+        "successes": 0,
+        "tipped": 1
+      },
+      "HO10/dataset_heldout/25/sub/none": {
+        "n": 10,
+        "successes": 0,
+        "tipped": 3
+      },
+      "HO10/dataset_train/25/final/none": {
+        "n": 10,
+        "successes": 0,
+        "tipped": 3
+      },
+      "HO10/dataset_train/25/sub/none": {
+        "n": 10,
+        "successes": 0,
+        "tipped": 9
+      },
+      "HO10/fresh/25/final/move": {
+        "n": 14,
+        "successes": 0,
+        "tipped": 3
+      },
+      "HO10/fresh/25/final/none": {
+        "n": 14,
+        "successes": 0,
+        "tipped": 2
+      },
+      "HO10/fresh/25/sub/none": {
+        "n": 14,
+        "successes": 0,
+        "tipped": 7
+      },
+      "HO10/fresh/5/final/none": {
+        "n": 14,
+        "successes": 0,
+        "tipped": 4
+      },
+      "HO50/fresh/25/final/move": {
+        "n": 14,
+        "successes": 0,
+        "tipped": 3
+      },
+      "HO50/fresh/25/final/none": {
+        "n": 14,
+        "successes": 0,
+        "tipped": 2
+      },
+      "HO50/fresh/25/sub/none": {
+        "n": 14,
+        "successes": 0,
+        "tipped": 9
+      }
+    },
+    "rollouts": 138,
+    "successes": 0,
+    "fresh_seeds": 14,
+    "expert_replay": {
+      "n": 10,
+      "successes": 10
+    },
+    "offline_gripper_25": {
+      "HO10/train_sub": {
+        "model": 0.0933,
+        "hold": 0.1221
+      },
+      "HO10/train_final": {
+        "model": 0.1466,
+        "hold": 0.1221
+      },
+      "HO10/heldout_sub": {
+        "model": 0.1082,
+        "hold": 0.1228
+      },
+      "HO10/heldout_final": {
+        "model": 0.1418,
+        "hold": 0.1228
+      },
+      "HO50/train_sub": {
+        "model": 0.094,
+        "hold": 0.1226
+      },
+      "HO50/train_final": {
+        "model": 0.135,
+        "hold": 0.1226
+      }
+    },
+    "offline_arm_25": {
+      "HO10/train_sub": {
+        "model": 0.0172,
+        "hold": 0.1238
+      },
+      "HO10/train_final": {
+        "model": 0.0366,
+        "hold": 0.1238
+      },
+      "HO10/heldout_sub": {
+        "model": 0.0777,
+        "hold": 0.1227
+      },
+      "HO10/heldout_final": {
+        "model": 0.087,
+        "hold": 0.1227
+      },
+      "HO50/train_sub": {
+        "model": 0.0288,
+        "hold": 0.1229
+      },
+      "HO50/train_final": {
+        "model": 0.0481,
+        "hold": 0.1229
+      }
+    },
+    "expert_frames_now_vs_recorded": [
+      [
+        5,
+        326,
+        207
+      ],
+      [
+        8,
+        341,
+        203
+      ],
+      [
+        12,
+        312,
+        205
+      ]
+    ]
   }
 }

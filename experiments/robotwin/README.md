@@ -30,4 +30,7 @@ The pinned torch 2.6 fails to compile the encoder with the pinned transformers, 
    `EVAL_GPUS="1 2 3" bash run_rt_eval.sh INTACT_HO10_S3072 seeds.txt 3 final:none sub:none final:move`.
    Each shard starts `rt_policy_server.py` in the training environment and `rt_eval.py` in the RoboTwin environment, connected by a Unix socket.
 
+6. **Controls.** In the RoboTwin environment: `python -u rt_replay.py <piper_clean_50 data dir> 0 10 replay.json` replays recorded joint targets. `python -u rt_dataset_pool.py <piper_clean_50 data dir> 0 20 rt_seeds/dataset_pool` builds a seed pool from the recording itself; evaluate it with `SEED_DIR=rt_seeds/dataset_pool TAG=dstrain bash run_rt_eval.sh ...` on a list of its seeds. `EXEC_ACTIONS=5` replans after every 5 joint targets. `python -u rt_framecount.py 5,8,12` counts the current expert's frames on dataset seeds. In the training environment: `python rt_offline_error.py runs_rt/<cell>/exports/handover data_rt/handover_piper_50.h5 <n_train> offline.json`.
+7. **Export.** `python3 rt_export.py rt_results <out_dir>` writes the CSV and JSON files in `results/robotwin`, which `verify.py` checks. `rt_rerender_sub.py` redraws subgoal clips recorded before the renderer fix.
+
 `param_count.py` in `experiments/sun` gives the size of the paper configuration on this task.
